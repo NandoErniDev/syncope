@@ -11,6 +11,23 @@ export const pad3 = (n) => String(Math.round(n)).padStart(3, '0');
 export const clamp01 = (v) => Math.min(1, Math.max(0, Number(v) || 0));
 
 /**
+ * Stops endless loops while their section is out of view. Without this every
+ * loop keeps running at the bottom of the page, on the phone battery too.
+ */
+export function pauseOffscreen(section, animations) {
+  const list = animations.filter(Boolean);
+  if (!section || !list.length || typeof IntersectionObserver === 'undefined') return;
+
+  const set = (running) => {
+    list.forEach((animation) => (running ? animation.play() : animation.pause()));
+  };
+
+  new IntersectionObserver(([entry]) => set(entry.isIntersecting), {
+    rootMargin: '150px 0px',
+  }).observe(section);
+}
+
+/**
  * Builds a marquee strip. The content is repeated so that a -25 %
  * translate loops seamlessly.
  */

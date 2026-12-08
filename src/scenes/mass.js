@@ -27,11 +27,9 @@ export function initMass() {
       releaseEase: eases.outElastic(1, 0.42),
       onGrab: (self) => {
         animate(self.target, { scale: 1.07, duration: 320, ease: 'outExpo' });
-        arena.classList.add('is-grabbed');
       },
       onRelease: (self) => {
         animate(self.target, { scale: 1, duration: 620, ease: 'outElastic' });
-        arena.classList.remove('is-grabbed');
         moves += 1;
         updateLog();
       },

@@ -5,7 +5,7 @@ import {
   onScroll,
   stagger,
 } from 'animejs';
-import { reduce } from '../lib.js';
+import { pauseOffscreen, reduce } from '../lib.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const CX = 500;
@@ -131,12 +131,14 @@ export function initChroma() {
   });
 
   // Umlaufender Punkt auf der Kreisspur.
-  animate('#chromaDot', {
+  const dot = animate('#chromaDot', {
     ...createMotionPath('#chromaGuide'),
     duration: 16000,
     loop: true,
     ease: 'linear',
   });
+
+  pauseOffscreen(section, [dot]);
 
   // Farbkanäle driften beim Scrollen auseinander.
   [

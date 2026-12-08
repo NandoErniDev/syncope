@@ -76,7 +76,11 @@ export function initRail() {
 
   const apply = (id) => {
     items.forEach((el, key) => {
-      el.classList.toggle('is-active', key === id);
+      const active = key === id;
+      el.classList.toggle('is-active', active);
+      // Damit Screenreader den aktuellen Satz ansagen können.
+      if (active) el.setAttribute('aria-current', 'true');
+      else el.removeAttribute('aria-current');
     });
     const target = document.getElementById(id);
     const light = Boolean(target && target.classList.contains('on-light'));

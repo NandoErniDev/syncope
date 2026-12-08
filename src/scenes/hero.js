@@ -6,7 +6,7 @@ import {
   splitText,
   stagger,
 } from 'animejs';
-import { makeTicker, reduce } from '../lib.js';
+import { makeTicker, pauseOffscreen, reduce } from '../lib.js';
 import { markEntrance } from '../reveal.js';
 
 const TICKER_WORDS = ['BEWEGUNG', 'RHYTHMUS', 'SPANNUNG', 'ZITTERN', 'STILLE'];
@@ -51,41 +51,41 @@ export function initHero() {
   animeSet(orbit, { opacity: 0, rotate: -18 });
 
   // ── Endlos-Loops ────────────────────────────────────────────
-  animate('.orbit--dash', {
-    rotate: [0, 360],
-    duration: 34000,
-    loop: true,
-    ease: 'linear',
-  });
+  const loops = [
+    animate('.orbit--dash', {
+      rotate: [0, 360],
+      duration: 34000,
+      loop: true,
+      ease: 'linear',
+    }),
+    animate('#orbitTiltA', {
+      rotate: [0, 360],
+      duration: 62000,
+      loop: true,
+      ease: 'linear',
+    }),
+    animate('#orbitTiltB', {
+      rotate: [0, -360],
+      duration: 48000,
+      loop: true,
+      ease: 'linear',
+    }),
+    animate('#heroTicker', {
+      x: ['0%', '-25%'],
+      duration: 26000,
+      loop: true,
+      ease: 'linear',
+    }),
+    animate('.orbit-core', {
+      scale: [1, 2.4, 1],
+      opacity: [1, 0.5, 1],
+      duration: 3800,
+      loop: true,
+      ease: 'inOutQuad',
+    }),
+  ];
 
-  animate('#orbitTiltA', {
-    rotate: [0, 360],
-    duration: 62000,
-    loop: true,
-    ease: 'linear',
-  });
-
-  animate('#orbitTiltB', {
-    rotate: [0, -360],
-    duration: 48000,
-    loop: true,
-    ease: 'linear',
-  });
-
-  animate('#heroTicker', {
-    x: ['0%', '-25%'],
-    duration: 26000,
-    loop: true,
-    ease: 'linear',
-  });
-
-  animate('.orbit-core', {
-    scale: [1, 2.4, 1],
-    opacity: [1, 0.5, 1],
-    duration: 3800,
-    loop: true,
-    ease: 'inOutQuad',
-  });
+  pauseOffscreen(document.getElementById('overture'), loops);
 
   // ── Parallaxe zum Zeiger ────────────────────────────────────
   if (orbit && window.matchMedia('(pointer: fine)').matches) {

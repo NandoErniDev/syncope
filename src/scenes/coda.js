@@ -6,7 +6,7 @@ import {
   splitText,
   stagger,
 } from 'animejs';
-import { makeTicker, reduce } from '../lib.js';
+import { makeTicker, pauseOffscreen, reduce } from '../lib.js';
 import { revealOnEnter } from '../reveal.js';
 
 const FOOTER_WORDS = ['SYNCOPE', 'ANIME.JS', 'KEINE BILDER', 'NUR BEWEGUNG'];
@@ -25,12 +25,13 @@ export function initCoda() {
   makeTicker(footerTicker, FOOTER_WORDS);
 
   if (footerTicker && !reduce) {
-    animate(footerTicker, {
+    const footerLoop = animate(footerTicker, {
       x: ['0%', '-25%'],
       duration: 30000,
       loop: true,
       ease: 'linear',
     });
+    pauseOffscreen(section, [footerLoop]);
   }
 
   let chars = [];
