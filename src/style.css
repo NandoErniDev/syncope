@@ -72,6 +72,14 @@ a {
   text-decoration: none;
 }
 
+/* Sichtbarer Fokus mit der Tastatur — auf hellen wie dunklen Gründen. */
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
 button {
   font: inherit;
   color: inherit;
@@ -170,7 +178,8 @@ body.is-light .vignette {
   top: 0;
   width: 1px;
   height: 1px;
-  z-index: 150;
+  /* Über dem Vorspann (200), sonst verschwindet der Zeiger beim Laden. */
+  z-index: 250;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.4s ease;
@@ -529,6 +538,7 @@ body.is-light .rail__item.is-active {
 .hero {
   position: relative;
   min-height: 100svh;
+  background: var(--void);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -834,10 +844,14 @@ body.is-light .rail__item.is-active {
 }
 
 /* ── Bewegungs-Sektionen ────────────────────────────────────── */
+/* Jede Sektion trägt ihren eigenen Grund. Sonst würde der Wechsel von
+   body.is-light (Chroma/Coda) die dunklen Texte der Nachbarsektion
+   übermalen — man liest dann weissen Text auf Knochenweiss. */
 .movement {
   position: relative;
   padding: clamp(84px, 11vw, 150px) var(--pad);
   border-top: var(--hair) solid var(--line);
+  background: var(--void);
 }
 
 .movement--tremolo {
@@ -1484,6 +1498,12 @@ body.is-light .rail__item.is-active {
 .movement--coda {
   border-top: var(--hair) solid rgba(10, 10, 11, 0.2);
   padding-bottom: 0;
+  /* Das Schlussbild füllt den Bildschirm, damit am Seitenende keine
+     Kante der vorigen Sektion stehen bleibt. */
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .coda__inner {
@@ -1523,6 +1543,8 @@ body.is-light .rail__item.is-active {
 
 .magnet--coda .magnet__arrow {
   color: var(--void);
+  bottom: 18%;
+  font-size: 14px;
 }
 
 .magnet--coda:hover {
