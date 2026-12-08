@@ -66,6 +66,12 @@ async function boot() {
   });
 }
 
-window.addEventListener('error', (event) => emergencyReveal(event.error || event.message));
+// Nur während des Starts eingreifen. Ein späterer Fehler von aussen (z. B.
+// ein Analytics-Skript) darf das fertige Bild nicht flachlegen.
+window.addEventListener('error', (event) => {
+  if (document.body.classList.contains('is-loading')) {
+    emergencyReveal(event.error || event.message);
+  }
+});
 
 boot().catch(emergencyReveal);
