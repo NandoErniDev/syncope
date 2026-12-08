@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SYNCOPE — eine Bewegungsstudie in sechs Sätzen</title>
+    <meta
+      name="description"
+      content="SYNCOPE ist eine experimentelle Bewegungsstudie: sechs Sätze kinetischer Typografie, gezeichnet, gezogen und zerteilt mit anime.js."
+    />
+    <meta name="theme-color" content="#0a0a0b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0b'/%3E%3Ctext x='16' y='24' font-family='Arial Black,sans-serif' font-size='22' fill='%23d8ff3e' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E"
+    />
+
+    <style>
+      body {
+        background: #0a0a0b;
+        color: #f0ece1;
+        margin: 0;
+      }
+    </style>
+
+    <noscript>
+      <style>
+        #preloader { display: none !important; }
+      </style>
+    </noscript>
+  </head>
+
+  <body>
+    <!-- ── Staub & Korn ─────────────────────────────────────────── -->
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- ── Cursor ───────────────────────────────────────────────── -->
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <span class="cursor__label" id="cursorLabel"></span>
+    </div>
+
+    <!-- ── Vorspann ─────────────────────────────────────────────── -->
+    <div class="preloader" id="preloader">
+      <div class="preloader__curtains" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </div>
+
+      <div class="preloader__body">
+        <div class="preloader__row">
+          <span class="mono">SYNCOPE<sup>®</sup></span>
+          <span class="mono">BEWEGUNGSSTUDIE № 001</span>
+        </div>
+
+        <div class="preloader__center">
+          <div class="preloader__count" id="loaderCount">000</div>
+          <div class="preloader__word mono" id="loaderWord">BEWEGUNG</div>
+        </div>
+
+        <div class="preloader__row preloader__row--bottom">
+          <span class="mono">LÄDT</span>
+          <span class="preloader__bar"><i id="loaderBar"></i></span>
+          <span class="mono" id="loaderPct">0 %</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Kopfzeile ────────────────────────────────────────────── -->
+    <header class="topbar" id="topbar">
+      <a class="brand" href="#overture" data-cursor="top">
+        <span>SYNCOPE</span><sup>®</sup>
+      </a>
+      <span class="topbar__meta mono">SECHS SÄTZE / 2026</span>
+      <span class="topbar__status mono"><i class="pulse"></i>MOTION LIVE</span>
+    </header>
+
+    <!-- ── Satz-Navigation ──────────────────────────────────────── -->
+    <nav class="rail" id="rail" aria-label="Sätze">
+      <a class="rail__item" href="#overture" data-rail="overture" aria-label="Satz 00 — Ouvertüre"><i></i><span aria-hidden="true">00</span></a>
+      <a class="rail__item" href="#tremolo" data-rail="tremolo" aria-label="Satz 01 — Tremolo"><i></i><span aria-hidden="true">01</span></a>
+      <a class="rail__item" href="#chroma" data-rail="chroma" aria-label="Satz 02 — Chroma"><i></i><span aria-hidden="true">02</span></a>
+      <a class="rail__item" href="#mass" data-rail="mass" aria-label="Satz 03 — Masse"><i></i><span aria-hidden="true">03</span></a>
+      <a class="rail__item" href="#chorus" data-rail="chorus" aria-label="Satz 04 — Chorus"><i></i><span aria-hidden="true">04</span></a>
+      <a class="rail__item" href="#coda" data-rail="coda" aria-label="Satz 05 — Coda"><i></i><span aria-hidden="true">05</span></a>
+    </nav>
+
+    <main id="top">
+      <!-- ══ 00 · OUVERTÜRE ═════════════════════════════════════ -->
+      <section class="hero" id="overture" data-section="overture">
+        <div class="hero__rules" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <div class="hero__orbit" aria-hidden="true">
+          <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet">
+            <circle class="orbit" cx="500" cy="500" r="470" />
+            <circle class="orbit orbit--dash" cx="500" cy="500" r="380" />
+            <g class="orbit-g" id="orbitTiltA">
+              <ellipse class="orbit orbit--tilt" cx="500" cy="500" rx="470" ry="190" />
+            </g>
+            <g class="orbit-g" id="orbitTiltB">
+              <ellipse class="orbit orbit--tilt2" cx="500" cy="500" rx="470" ry="190" />
+            </g>
+            <circle class="orbit-core" cx="500" cy="500" r="6" />
+          </svg>
+        </div>
+
+        <div class="hero__eyebrow mono">
+          <span>EINE BEWEGUNGSSTUDIE IN SECHS SÄTZEN</span>
+          <span>47.3769° N — 8.5417° O</span>
+        </div>
+
+        <h1 class="hero__title">
+          <span class="hero__line" id="heroLine">SYNCOPE</span>
+        </h1>
+
+        <div class="hero__base">
+          <p class="hero__lede serif">
+            Jede Bewegung ein Fehltritt,<br />
+            den wir behalten haben.
+          </p>
+
+          <dl class="hero__specs mono">
+            <div><dt>ENGINE</dt><dd>anime.js</dd></div>
+            <div><dt>MEDIUM</dt><dd>DOM + SVG</dd></div>
+            <div><dt>BILDER</dt><dd>keine</dd></div>
+          </dl>
+
+          <a class="magnet" href="#tremolo" data-magnet data-cursor="start">
+            <span class="magnet__ring"></span>
+            <span class="magnet__text">Studie<br />betreten</span>
+            <span class="magnet__arrow">↓</span>
+          </a>
+        </div>
+
+        <div class="ticker ticker--hero" aria-hidden="true">
+          <div class="ticker__track" id="heroTicker"></div>
+        </div>
+      </section>
+
+      <!-- ══ 01 · TREMOLO ═══════════════════════════════════════ -->
+      <section class="movement movement--tremolo" id="tremolo" data-section="tremolo">
+        <div class="pin">
+          <div class="pin__stage">
+            <div class="pin__head">
+              <span class="idx mono">01</span>
+              <h2 class="pin__title">Tremolo</h2>
+              <span class="pin__sub mono">ZITTERN ALS TAKT</span>
+            </div>
+
+            <div class="pin__track" id="tremoloTrack">
+              <article class="panel">
+                <span class="panel__no mono">001 / 003</span>
+                <p class="panel__word">ZITTERN</p>
+                <div class="panel__foot">
+                  <p class="panel__text serif">
+                    Ein Zittern ist nur ein Rhythmus, dem noch niemand<br />
+                    zugehört hat.
+                  </p>
+                  <span class="panel__tag mono">AMPLITUDE ↑</span>
+                </div>
+              </article>
+
+              <article class="panel panel--flush">
+                <span class="panel__no mono">002 / 003</span>
+                <p class="panel__word panel__word--hollow">TAKT</p>
+                <div class="panel__foot">
+                  <p class="panel__text serif">
+                    Ordnung entsteht nicht aus Ruhe.<br />
+                    Sie entsteht aus Wiederholung.
+                  </p>
+                  <span class="panel__tag mono">FREQUENZ ↔</span>
+                </div>
+              </article>
+
+              <article class="panel">
+                <span class="panel__no mono">003 / 003</span>
+                <p class="panel__word">STILLE</p>
+                <div class="panel__foot">
+                  <p class="panel__text serif">
+                    Und dann: nichts. Das ist der lauteste<br />
+                    Moment der ganzen Studie.
+                  </p>
+                  <span class="panel__tag mono">NULLPUNKT ·</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="pin__foot">
+              <span class="mono">SCROLLWEITE</span>
+              <span class="pin__bar"><i id="tremoloBar"></i></span>
+              <span class="mono" id="tremoloCount">000</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 02 · CHROMA ════════════════════════════════════════ -->
+      <section class="movement movement--chroma on-light" id="chroma" data-section="chroma">
+        <div class="chroma__head">
+          <span class="idx mono">02</span>
+          <h2 class="section-title">Chroma</h2>
+          <p class="section-note mono">
+            LINIEN, DIE SICH<br />SELBST ZIEHEN
+          </p>
+        </div>
+
+        <div class="chroma__stage">
+          <div class="chroma__figure" aria-hidden="true">
+            <svg id="chromaSvg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+
+          <div class="chroma__type" aria-hidden="true">
+            <span class="chroma__word" aria-label="Farbe">FARBE</span>
+            <span class="chroma__word chroma__word--c" aria-hidden="true">FARBE</span>
+            <span class="chroma__word chroma__word--m" aria-hidden="true">FARBE</span>
+          </div>
+        </div>
+
+        <div class="chroma__base">
+          <p class="serif">
+            Farbe ist eine Lüge,<br />
+            die das Auge freiwillig glaubt.
+          </p>
+          <span class="mono">RGB / DREI KANÄLE / EINE ILLUSION</span>
+        </div>
+      </section>
+
+      <!-- ══ 03 · MASSE ═════════════════════════════════════════ -->
+      <section class="movement movement--mass" id="mass" data-section="mass">
+        <div class="mass__head">
+          <span class="idx mono">03</span>
+          <h2 class="section-title">Masse</h2>
+          <p class="section-note mono">ZIEHEN · LOSLASSEN<br />ZURÜCKKOMMEN</p>
+        </div>
+
+        <div class="arena" id="arena">
+          <span class="arena__hint mono"><i>↕</i> ZIEH MICH</span>
+          <div class="puck puck--a"><span>01</span></div>
+          <div class="puck puck--b"><span>02</span></div>
+          <div class="puck puck--c"><span>03</span></div>
+          <div class="puck puck--d"><span>04</span></div>
+        </div>
+
+        <div class="mass__base">
+          <p class="serif">Masse ist nur Trägheit<br />mit Selbstbewusstsein.</p>
+          <span class="mono" id="dragLog">0 BEWEGUNGEN</span>
+        </div>
+      </section>
+
+      <!-- ══ 04 · CHORUS ════════════════════════════════════════ -->
+      <section class="movement movement--chorus" id="chorus" data-section="chorus">
+        <div class="chorus__head">
+          <span class="idx mono">04</span>
+          <h2 class="section-title">Chorus</h2>
+          <p class="section-note mono">SECHS STIMMEN<br />EIN TAKT</p>
+        </div>
+
+        <div class="chorus__grid" id="chorusGrid">
+          <article class="tile">
+            <span class="tile__no mono">/ 01</span>
+            <div class="tile__art art-bars"><i></i><i></i><i></i><i></i><i></i></div>
+            <h3 class="tile__title">Takt</h3>
+            <p class="tile__meta mono">STAGGER · SCALE-Y</p>
+          </article>
+
+          <article class="tile">
+            <span class="tile__no mono">/ 02</span>
+            <div class="tile__art art-spin"><i></i></div>
+            <h3 class="tile__title">Umlauf</h3>
+            <p class="tile__meta mono">ROTATE · LOOP</p>
+          </article>
+
+          <article class="tile">
+            <span class="tile__no mono">/ 03</span>
+            <div class="tile__art art-pulse"><i></i><i></i><i></i></div>
+            <h3 class="tile__title">Puls</h3>
+            <p class="tile__meta mono">SCALE · FADE</p>
+          </article>
+
+          <article class="tile">
+            <span class="tile__no mono">/ 04</span>
+            <div class="tile__art art-sweep"><b></b><i></i></div>
+            <h3 class="tile__title">Strich</h3>
+            <p class="tile__meta mono">TRANSLATE · LOOP</p>
+          </article>
+
+          <article class="tile">
+            <span class="tile__no mono">/ 05</span>
+            <div class="tile__art art-ring"><i></i><i></i></div>
+            <h3 class="tile__title">Kreis</h3>
+            <p class="tile__meta mono">ROTATE · COUNTER</p>
+          </article>
+
+          <article class="tile tile--accent">
+            <span class="tile__no mono">/ 06</span>
+            <div class="tile__art art-glitch">
+              <i></i><i></i><i></i>
+            </div>
+            <h3 class="tile__title">Versatz</h3>
+            <p class="tile__meta mono">TRANSLATE · ALTERNATE</p>
+          </article>
+        </div>
+
+        <p class="chorus__note mono">
+          JEDE KACHEL IST EINE EIGENE ENDLOSSCHLEIFE —<br />
+          SECHS LOOPS, EIN SCROLLIMPULS.
+        </p>
+      </section>
+
+      <!-- ══ 05 · CODA ══════════════════════════════════════════ -->
+      <section class="movement movement--coda on-light" id="coda" data-section="coda">
+        <div class="coda__inner">
+          <span class="idx mono">05</span>
+          <h2 class="coda__title" id="codaTitle">Schluss.</h2>
+          <p class="coda__line serif" id="codaLine">Der Rest ist Stille.</p>
+
+          <button class="magnet magnet--coda" id="replayBtn" data-magnet data-cursor="nochmal">
+            <span class="magnet__ring"></span>
+            <span class="magnet__text">Von vorne</span>
+            <span class="magnet__arrow">↻</span>
+          </button>
+        </div>
+
+        <footer class="footer">
+          <div class="ticker ticker--footer" aria-hidden="true">
+            <div class="ticker__track" id="footerTicker"></div>
+          </div>
+          <div class="footer__meta mono">
+            <span>SYNCOPE © 2026</span>
+            <span>GEBAUT MIT ANIME.JS</span>
+            <span>KEINE BILDER · NUR BEWEGUNG</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
