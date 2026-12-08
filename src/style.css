@@ -913,7 +913,7 @@ body.is-light .rail__item.is-active {
     grid-template-columns: 3.2em 1fr;
   }
   .section-note,
-  .pin__sub {
+  .pin__head .pin__sub {
     grid-column: 1 / -1;
     text-align: left;
     padding-top: 10px;
@@ -1515,7 +1515,7 @@ body.is-light .rail__item.is-active {
 }
 
 .movement--coda .idx {
-  color: rgba(10, 10, 11, 0.5);
+  color: rgba(10, 10, 11, 0.58);
 }
 
 .coda__title {
@@ -1580,7 +1580,7 @@ body.is-light .rail__item.is-active {
   justify-content: space-between;
   gap: 18px;
   padding: 18px var(--pad) 26px;
-  color: rgba(10, 10, 11, 0.55);
+  color: rgba(10, 10, 11, 0.62);
   border-top: var(--hair) solid rgba(10, 10, 11, 0.16);
 }
 
