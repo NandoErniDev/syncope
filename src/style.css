@@ -270,7 +270,9 @@ body.has-cursor button {
   z-index: 200;
   color: var(--void);
   background: transparent;
-  pointer-events: none;
+  /* Schluckt Klicks, solange der Vorspann steht. Sonst springt ein Klick
+     durch den Vorhang schon in eine Sektion und der Auftritt geht verloren. */
+  pointer-events: auto;
 }
 
 .preloader.is-gone {
