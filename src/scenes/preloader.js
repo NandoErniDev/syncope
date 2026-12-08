@@ -6,10 +6,11 @@ const WORDS = ['BEWEGUNG', 'RHYTHMUS', 'STÖRUNG', 'STILLE'];
  * The title sequence: a counter, a rotating word, then four bone
  * curtains lift away from the hero.
  */
-export function runPreloader({ onReveal } = {}) {
+export function runPreloader({ onReveal, onDone } = {}) {
   const root = document.getElementById('preloader');
   if (!root) {
     onReveal?.();
+    onDone?.();
     return;
   }
 
@@ -78,6 +79,7 @@ export function runPreloader({ onReveal } = {}) {
       () => {
         wordTimer.pause();
         root.classList.add('is-gone');
+        onDone?.();
       },
       2900,
     );

@@ -14,6 +14,17 @@ import { initTremolo } from './scenes/tremolo.js';
 import { initCursor, initMagnets, initRail } from './ui.js';
 import { reduce } from './lib.js';
 
+/**
+ * Sperrt alles ausser dem Vorspann. `pointer-events` hält nur die Maus auf,
+ * die Tabulatortaste lief bisher in die Seite unter dem Vorhang.
+ */
+function lockPage(locked) {
+  for (const el of Array.from(document.body.children)) {
+    if (el.id === 'preloader') continue;
+    el.inert = locked;
+  }
+}
+
 /** Reveals the page even if something in the title sequence failed. */
 function emergencyReveal(error) {
   console.error('[syncope]', error);
@@ -21,12 +32,25 @@ function emergencyReveal(error) {
   // Hebt alle Inline-Startzustände auf, damit nie eine leere Seite bleibt.
   document.body.classList.add('is-emergency');
   document.getElementById('preloader')?.classList.add('is-gone');
+  lockPage(false);
 }
 
 async function boot() {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
   document.body.classList.add('is-loading');
+  lockPage(true);
+
+  // Die automatische Wiederherstellung ist aus, also holen wir die Position
+  // selbst zurück. Ohne das wäre "Zurück" nach einem Satz-Sprung eine
+  // Sackgasse: die Seite bliebe einfach stehen.
+  window.addEventListener('popstate', () => {
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    window.scrollTo({
+      top: target ? target.getBoundingClientRect().top + window.scrollY : 0,
+      behavior: 'instant',
+    });
+  });
 
   // Auf die Schriften warten, damit splitText die richtigen Masse nimmt.
   try {
@@ -54,6 +78,7 @@ async function boot() {
   if (reduce) {
     document.body.classList.remove('is-loading');
     document.getElementById('preloader')?.classList.add('is-gone');
+    lockPage(false);
     hero.play();
     return;
   }
@@ -63,6 +88,8 @@ async function boot() {
       document.body.classList.remove('is-loading');
       hero.play();
     },
+    // Erst wenn der Vorhang ganz weg ist, darf die Tastatur hinein.
+    onDone: () => lockPage(false),
   });
 }
 
